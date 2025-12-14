@@ -1,0 +1,29 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+"""
+These parameters can be adjusted to simulate different scenarios.
+s0=initial stock price
+mu=expected return
+delta=time incementment in years
+sigma=volatility of the stock
+time=total time in years
+N=number of simulations
+"""
+
+s0=150
+mu=0.35
+delta=1/252
+sigma=0.2
+Time=252*5 
+N=1000 
+
+# Constructuion 0f a Geometric Brownian Motion Model
+def GBM(s0, sigma, delta, time, N):
+    delta=float(delta)
+    sigma=float(sigma)/100
+    time=int(time)
+    N=int(N)
+
+
