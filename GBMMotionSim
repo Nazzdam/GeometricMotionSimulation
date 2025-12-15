@@ -19,11 +19,50 @@ sigma=0.2
 Time=252*5 
 N=1000 
 
-# Constructuion 0f a Geometric Brownian Motion Model
+# Constructuion of a Geometric Brownian Motion Model
 def GBM(s0, sigma, delta, time, N):
     delta=float(delta)
-    sigma=float(sigma)/100
+    sigma=float(sigma)
     time=int(time)
     N=int(N)
+    
+    return sigma*np.random.normal(
+        loc=0,
+        scale=np.sqrt(delta),
+        size=(time,N))
+    
 
+#Convert the GBM shock into multiplicative returns
+def Gbmreturns(s0,mu,sigma,delta,time,N):
+    delta=float(delta)
+    mu=float(mu)
+    time=int(time)
+    N=int(N)
+    sigma=float(sigma)
+    
+    GbmProcess=GBM(s0,sigma,delta,time,N)
+    return np.exp(GbmProcess+(mu-sigma**2/2)*delta)
 
+#Generate stock price paths
+def GBM_sim(s0,mu,sigma,delta,time,N):
+    delta=float(delta)
+    mu=float(mu)
+    time=int(time)
+    N=int(N)
+    sigma=float(sigma)
+    
+    Retruns=Gbmreturns(s0,mu,sigma,delta,time,N)
+    prices = np.zeros((time + 1, N))
+    prices[0, :] = s0
+    prices[1:, :] = s0 * Retruns.cumprod(axis=0)
+    return prices
+
+#Generate the stock price paths
+Price_Sim=GBM_sim(s0,mu,sigma,delta,Time,N)
+len(Price_Sim[-1, Price_Sim[-1,:]>s0])#Number of simulations where the final price is greater than the initial price
+
+plt.plot(Price_Sim,linewidth=0.5)
+plt.title("Geometric Brownian Motion Stock Price Simulations")
+plt.xlabel("Time Steps (Days)")
+plt.ylabel("Stock Price")
+plt.show()
