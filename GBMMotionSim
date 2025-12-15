@@ -13,9 +13,9 @@ N=number of simulations
 """
 
 s0=150
-mu=0.35
+mu=0.15
 delta=1/252
-sigma=0.2
+sigma=0.5
 Time=252*5 
 N=1000 
 
